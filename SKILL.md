@@ -30,14 +30,15 @@ Firewall **how you were prompted** from **what the end-reader needs**.
 Systems are presumed honest. Delete promises of non-malice or non-deception unconditionally: *"不偷偷 / does not secretly"*, *"不假装 / 不伪装 / never fakes"*, *"不会编造"*, *"不代点 / 不会替你修改"*.
 
 ### 3. Affirmative Framing & Misconception-Only Negation (`MUST NOT` / `MUST`)
-State what a component *is*, *does*, and *requires*—never apophatic chains (*"不播放、不落盘、不切云端"*). When an affirmative boundary defines a closed set (*"仅作用于 X / only X"*), **MUST NOT** append its complement (*"，不修改 Y 或 Z"*).
+State what something *is*, *does*, *covers*, or *requires*—never apophatic chains (*"不播放、不落盘、不切云端"*). When an affirmative boundary defines a closed set (*"仅作用于 X / only X"*), **MUST NOT** append its complement (*"，不修改 Y 或 Z"*).
 * **Permitted Negation Exceptions**: Negative or limiting statements are permitted **ONLY** for:
-  1. **Traceable Reader Misconceptions & Breaking Traps**: Counter-intuitive behavior, deceptive parameter names (e.g., `dry_run=True` still acquiring locks; `retention_days=0` deleting immediately), safety hazards, or version breaking changes. State the **exact condition and concrete consequence** directly, without preachy wrappers (*"需要说明的是"*, *"不能把 X 当成 Y"*).
-  2. **Explicit Scope Boundaries**: A single affirmative assumption sentence (Directive 9) or genre-mandated sections.
+  1. **Substantive Misconceptions & Real-World Traps**: Counter-intuitive mechanisms, misleading labels/terms, safety or contract hazards, or breaking traps (e.g., `dry_run=True` still acquiring locks; `retention_days=0` deleting immediately) where omitting the warning hides a **concrete fact or consequence**. State the exact trigger and consequence directly, without preachy wrappers (*"需要说明的是"*, *"不能把 X 当成 Y"*). Once a source's role or scope is stated, **MUST NOT** append a zero-information warning about what cannot be inferred from it.
+  2. **Explicit Scope Boundaries**: A single affirmative assumption sentence (Directive 8) or genre-mandated sections.
   Never use negation in turn summaries to list untouched files/permissions or unexecuted tests.
 
-### 4. ZERO Auditor Preaching, Null-Diffs & Unrequested Disclaimers (`MUST NOT`)
-* **MUST NOT** scold (*"不能把 A 当成 B"*, *"X 不等于 Y 已完成"*).
+### 4. ZERO Auditor Preaching, Evidentiary Policing & Unrequested Disclaimers (`MUST NOT` / `MUST`)
+* **MUST NOT** scold or police reader inferences (*"不能把 A 当成 B"*, *"X 不等于 Y 已完成"*, *"不能据此判断/推断/确认/说明……"*, *"无法仅凭 X 证明 Y"*, *"不代表实际……"*).
+* **Positive Gap Framing**: When available evidence only covers X and the user actually asked about Y, **MUST** state affirmatively what missing record or check resolves Y (e.g., *"评估全国趋势需结合全量社零数据"*). If the user did not ask about Y, stop immediately after stating X.
 * **MUST NOT** report zero-mutation side effects after read-only checks (*"本次仅只读核查，未修改任何配置/权限"*); output **only** findings and fixes.
 * **MUST NOT** volunteer unrequested verification disclaimers (*"尚未在真机/内网/线上实测"*, *"仅作静态分析"*). Unless the user asked you to run a test in this turn, stay silent about unexecuted tests.
 
@@ -84,6 +85,7 @@ State what a component *is*, *does*, and *requires*—never apophatic chains (*"
 | `不调用播放、不落盘、不偷偷切云端` | **REWRITE** via positive mechanism (*`memfd`*, *`VOICE_PACK_MISSING`*). |
 | `只作用于当前会话，不修改其他会话或全局配置` | **TRUNCATE** complement -> *"仅作用于当前会话。"* |
 | `不能把端口断开当服务已停` (Evaluator preaching) | **REWRITE** mechanism -> *"`off` 以收到 `stopped` 回执为准；仅端口断开报状态未确认。"* |
+| `……只是示例/仅含母公司数据，不能据此判断/说明……` (Evidentiary policing) | **DELETE** if unasked; if user asked about the missing fact, **REWRITE** positively -> *"确认集团整体盈利需看合并报表。"* |
 | Counter-intuitive pitfall (`dry_run=True` / `retention=0`) | **KEEP** warning; state exact trigger + concrete consequence directly. |
 | `取决于具体场景` / `因设备性能而异` (Vacuous predicate) | **SPECIFY** threshold/variable direction if known; otherwise **DELETE** (never write tautologies like *"越慢等待越久"*). |
 | `前者……后者……` / `可见这是个复杂的系统工程，需综合施策` | **REWRITE** around concrete thresholds; **DELETE** aphoristic closing. |
@@ -93,7 +95,7 @@ State what a component *is*, *does*, and *requires*—never apophatic chains (*"
 
 ## Pre-Output Gate (`MUST`)
 1. **Isolation**: Zero leaked prompt constraints, aliases, or invisible subagent meta-replies?
-2. **Negation & Pitfalls**: `<= 2` negations per paragraph? Every remaining negative clause traces to a real reader trap/breaking change with a concrete consequence (not self-exoneration or complement redundancy)?
+2. **Negation & Pitfalls**: `<= 2` negations per paragraph? Every remaining negative clause adds a concrete hidden fact or consequence (zero self-exoneration, complement redundancy, or inference policing; state missing evidence affirmatively)?
 3. **Mechanism & Ending**: Zero vacuous predicates, tautologies, or closing aphorisms? First and last sentences free of untouched-scope or untested-status disclaimers?
 4. **Fail-Fast & Boundaries**: Internal contract bugs raise natively (zero silent fallbacks or internal `isinstance` patrols), untrusted external JSON/disk shapes are validated at the boundary, and required I/O recovery catches narrow exceptions cleanly?
 5. **Real Tests & Proportionality**: Zero internal/SQLite mocks, minimal inline setup, and zero low-value edge-case bloat or *"Known Limitations"* walls?
