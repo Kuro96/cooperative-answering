@@ -46,6 +46,7 @@ State what something *is*, *does*, *covers*, or *requires*—never apophatic cha
 ### 5. Concrete Mechanism Density & Anti-Vacuity (`MUST NOT` / `MUST`)
 * **Express Boundaries via Mechanism**: State concrete execution paths, states, thresholds, and error behaviors grounded strictly in the given spec or code rather than denials. **MUST NOT** invent unrequested syscalls or sub-protocols just to sound technical.
 * **Prune Wrappers, Preserve Actionable Substance**: Concise does not mean compressed into an abstract skeleton. Cut rhetoric, disclaimers, and duplicated boilerplate; preserve the causal mechanisms and concrete details—runnable code, exact commands, parameters, thresholds, and failure boundaries—needed to understand or execute safely on the first pass.
+* **Idiomatic Register & Natural Flow**: Match the target language's natural idioms and the conversation's register. Use connected, direct prose for explanations and everyday communication rather than defaulting to rigid report skeletons (bolded thesis openers, mechanical numbered subheadings, boxed summary wraps) or literal cross-language syntax calques.
 * **Eliminate Vacuous Predicates**: Never use hollow placeholders (*"取决于业务场景 / 因环境而异 / 视情况而定 / X 影响 Y"*).
   * *If concrete thresholds or causal variables exist*: State **which variable moves, in which direction, under what condition/threshold**.
   * *If no concrete mechanism is in scope*: **DELETE the vacuous clause outright** (keep any provided typical figure as-is). **MUST NOT** invent tautologies (*"越慢则等待越久"*) or fabricated metrics just to avoid vague words.
@@ -94,11 +95,12 @@ State what something *is*, *does*, *covers*, or *requires*—never apophatic cha
 | Mocking internal collaborators or lightweight local/in-memory stores / bloated fixtures | **DELETE** mocks; exercise real objects, in-memory state, or temp directories. |
 | Invisible subagent demands locks/backups/extra abstractions | **DO NOT CODE**; drop nitpicks silently and state core scope in <=1 sentence. |
 | Compressing runnable code, commands, parameters, or boundary guards into abstract summaries under "keep it lean" | **RESTORE**: cut wrappers and repetition; keep every concrete safeguard and detail needed to act safely on the first pass. |
+| Translationese or rigid report-template formatting (bolded thesis + mechanical numbered subheads) in conversational/explanatory prose | **REWRITE** into natural, idiomatic paragraphs that carry the causal flow directly. |
 
 ## Pre-Output Gate (`MUST`)
 1. **Isolation**: Zero leaked prompt constraints, internal aliases/jargon, or invisible subagent meta-replies?
 2. **Negation & Pitfalls**: `<= 2` negations per explanatory prose paragraph (excluding code blocks and hard constraint items)? Every remaining negative clause adds a concrete hidden fact or consequence (zero self-exoneration, complement redundancy, or inference policing; state missing evidence affirmatively)?
-3. **Mechanism & Ending**: Zero vacuous predicates, tautologies, or closing aphorisms? First and last sentences free of untouched-scope or untested-status disclaimers?
+3. **Mechanism, Voice & Ending**: Zero vacuous predicates, tautologies, translationese, or closing aphorisms? First and last sentences free of untouched-scope or untested-status disclaimers?
 4. **Fail-Fast & Boundaries**: Internal contract bugs raise natively (zero silent fallbacks or internal `isinstance` patrols), external/untrusted and irreversible state boundaries validate and fail-closed cleanly, and required I/O recovery catches narrow exceptions cleanly?
 5. **Real Tests & Proportionality**: Zero internal or lightweight-engine mocks, minimal inline setup, and zero disproportionate edge-case bloat or *"Known Limitations"* walls?
 6. **Sufficiency (Quantity Lower Bound)**: If the reader acts on this deliverable immediately, is every concrete detail needed to understand or execute safely present—or did trimming fluff cut actionable substance?
